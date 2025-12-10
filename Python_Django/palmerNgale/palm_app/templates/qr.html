@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>QR Code Generator</title></head>
+<body>
+    <h2>Generate QR Code</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>Text:</label>
+        <input type="text" name="text" required>
+        <label>Width:</label>
+        <input type="number" name="width" value="300">
+        <label>Height:</label>
+        <input type="number" name="height" value="300">
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if qr_url %}
+        <h3>Your QR Code:</h3>
+        <img src="{{ qr_url }}" alt="QR Code">
+    {% endif %}
+</body>
+</html>

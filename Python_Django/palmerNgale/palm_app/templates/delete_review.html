@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Delete Review</title>
+  </head>
+  <body>
+    <h2>Delete Review</h2>
+    <p>
+      Are you sure you want to delete your review for "{{ review.book.title }}"?
+    </p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit">Confirm Delete</button>
+    </form>
+  </body>
+</html>

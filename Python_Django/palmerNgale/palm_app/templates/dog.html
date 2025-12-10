@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dog Image Fetcher</title></head>
+<body>
+    <h2>Get Dog Image</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="breed">Breed:</label>
+        <input type="text" name="breed" id="breed">
+        <label for="sub_breed">Sub-breed (optional):</label>
+        <input type="text" name="sub_breed" id="sub_breed">
+        <button type="submit">Fetch</button>
+    </form>
+
+    {% if dog_data %}
+        {% if dog_data.message %}
+            {% if dog_data.message.0 %}
+                {% for img in dog_data.message %}
+                    <img src="{{ img }}" alt="Dog Image" width="200"><br>
+                {% endfor %}
+            {% else %}
+                <img src="{{ dog_data.message }}" alt="Random Dog Image" width="300">
+            {% endif %}
+        {% endif %}
+    {% endif %}
+</body>
+</html>

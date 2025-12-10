@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>XKCD Comic</title></head>
+<body>
+    <h2>Get XKCD Comic</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="comic_id">Comic ID (leave empty for random):</label>
+        <input type="text" name="comic_id" id="comic_id">
+        <button type="submit">Get Comic</button>
+    </form>
+
+    {% if comic %}
+        <h3>{{ comic.title }}</h3>
+        <img src="{{ comic.img }}" alt="{{ comic.alt }}">
+        <p>{{ comic.alt }}</p>
+    {% endif %}
+</body>
+</html>

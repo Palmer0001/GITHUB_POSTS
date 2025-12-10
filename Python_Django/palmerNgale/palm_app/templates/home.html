@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Book Management</title>
+</head>
+<body>
+    <h1>Welcome to the Book Management System</h1>
+    <p>Manage your book collection easily!</p>
+
+    <a href="{% url 'add_book' %}"><button>Add a New Book</button></a>
+    <a href="{% url 'get_xkcd' %}"><button>View XKCD Comic</button></a>
+    <a href="{% url 'get_dog' %}"><button>View Dog Image</button></a>
+    <a href="{% url 'generate_qr_code' %}"><button>Generate QR Code</button></a>
+
+    <hr>
+
+    <h2>Books</h2>
+    <ul>
+        {% for book in books %}
+            <li>
+                <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a>
+            </li>
+        {% empty %}
+            <li>No books available.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Reviews</h2>
+    <ul>
+        {% for review in reviews %}
+            <li>
+                <a href="{% url 'review_detail' review.id %}">
+                    Review by {{ review.user.username }} for {{ review.book.title }}
+                </a>
+                {% if user == review.user %}
+                    | <a href="{% url 'edit_review' review.id %}">Edit</a>
+                    | <a href="{% url 'delete_review' review.id %}">Delete</a>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No reviews yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
