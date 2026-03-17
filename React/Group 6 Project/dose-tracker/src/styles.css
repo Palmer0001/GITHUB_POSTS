@@ -1,0 +1,187 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+header {
+  background-image: url('./Medicines_share.jpg');
+  background-size: cover;
+  color: black;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 250px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+.nav {
+  margin-left: auto;
+  font-weight: bold;
+  font-size: medium;
+}
+
+nav a {
+  color: black;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.welcome-section,
+.importance-section,
+.features-section,
+.conclusion-section {
+  margin-bottom: 20px;
+}
+
+.welcome-section h2,
+.importance-section h3,
+.features-section h3,
+.conclusion-section h3 {
+  color: #333;
+}
+
+.features-section ol {
+  padding-left: 20px;
+}
+
+.features-section li {
+  margin-bottom: 20px;
+}
+
+.features-section h4 {
+  color: #555;
+}
+
+.dose-tracker {
+  margin-bottom: 20px;
+}
+
+.dose-tracker h2 {
+  color: #333;
+}
+
+.doctor-input-form,
+.patient-input-form {
+  background-color: #ececec;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.doctor-input-form label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.doctor-input-form input,
+.patient-input-form button {
+  margin-top: 10px;
+}
+
+button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+.location-section {
+  margin-bottom: 20px;
+}
+
+.social-media-links a {
+  margin-right: 15px;
+  display: inline-block;
+}
+
+.social-media-links i {
+  font-size: 70px;
+}
+
+@media screen and (max-width: 1023px) {
+  .mobile {
+    display: none;
+  }
+
+  header h1 {
+    font-size: 2.5em;
+  }
+
+  nav a {
+    padding: 10px 30px;
+  }
+
+  main {
+    padding: 10px;
+  }
+
+  .welcome-section,
+  .importance-section,
+  .features-section,
+  .conclusion-section {
+    margin-bottom: 20px;
+  }
+
+  .features-section ol {
+    padding-left: 20px;
+  }
+
+
+
+  footer nav ul {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: block;
+  }
+
+  nav {
+    border-bottom: 1px solid rgb(158, 194, 143);
+  }
+
+  .nav a {
+    margin-top: 5px;
+    text-align: center;
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .multicol {
+    flex-wrap: wrap;
+  }
+
+  nav ul li {
+    display: flex;
+  }
+}

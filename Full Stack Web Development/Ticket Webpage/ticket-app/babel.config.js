@@ -1,6 +1,3 @@
-module.exports = {
-  presets: [
-    '@babel/preset-env',
-    '@babel/preset-react'
-  ]
+export const experimental = {
+  forceSwcTransforms: true,
 };
